@@ -426,3 +426,7 @@ ML-029方法页标准与三类标杆：方法页标准-v1及specs/ML-029定义�
 
 
 165-169互动应用：Playground只作四应用入口，新增/lab/、/quest/、/studio/、/transfer/和interactive_apps_165构建；lab暂停/两次A/B、quest两问解锁、studio拖动/PNG、transfer双侧验证均真实本机运行，不冒AI或云端发布。应用中心12项，分类6/4/2。生产20261117-165-interactive-apps-fix1；nginx目录302到index.html并附$is_args$args，解决全局index与/inno代理，健康检查用HTTPS curl且reload后等待3s。构建与STATE并行hunks不得随本任务提交。GitHub=e0e8c61，远端已核一致。详specs/165—169。
+
+170线上回填：当前公开目录真源extensions/project-portal/catalog.json为599项、2015—2026十一届；项目索引599，39个2026项目仅unreviewed公开摘要，不自动形成原生研究版或静态深研页。build_gooddesign_site同时复制catalog到inno根与portal；数据总览全库与98金奖专项分口径，awards560/cases98不可冒充全库。/needs/与needs-v2由needs_research_page+extensions/needs-research/page.html统一生成真实对话版，线上接口/needs/api/，本地验收不得调用模型。方法64正文事实不变；线上20261123快照在output/online-sync-20261124，应用中心15展示/12注册表差异待独立核对。详specs/170。
+
+140应用创意实验室：20个应用创意按四人群分组（公众展馆/教育/企业研究/开发者Agent），每个落真实底座不虚构能力。scripts/build_app_lab.py从真实数据（awards年度分布与金奖名、能力地图28项、IM-PD-001五步骤、割胶基线）生成单文件离线页output/app-lab/index.html（不入Git），20个概念demo均可交互、0模型调用、页面与demo带"概念演示·未上线"。demo不做真功能；哪些进apps.json由用户点名后走111流程。本地预览8899。

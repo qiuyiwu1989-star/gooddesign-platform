@@ -1,5 +1,11 @@
 # State
 
+## 最新本地交付（2026-11-26，140应用创意实验室）
+用户要求想 20 个应用创意并做 demo。20 个创意按四人群分组、全部落真实底座（specs/140）；scripts/build_app_lab.py 从真实数据生成单文件离线页 output/app-lab/index.html：20 个可交互概念 demo（讲解器/分享卡/每日一展/时间轴/导览图/备课/探究单/对比/闯关/作品展/校准器/迁移搜索/压力测试/审查清单/线索卡/MCP Playground/任务模板/GDRP 检视/能力地图/证据核对），0 次模型调用，页面与每个 demo 带"概念演示·未上线"。浏览器抽查通过：时间轴真实年度分布与金奖名联动、闯关真实 IM-PD-001 步骤（错序提示/顺序点亮）、证据核对器真话有支撑/编造句被拦。本地预览 http://127.0.0.1:8899/。不入 apps.json、未部署；哪些创意转正由用户点名后走 111 Manifest 流程。
+
+## 170 线上内容同步与源码回填（2026-11-24，本地完成，未部署）
+[x] 线上审计真源为静态站20261123-245-claude-needs-chat、方法库20261123-142-claude-shell-gd17，档案与MCP仍20261116-162-research-sync；公开证据在output/online-sync-20261124。[x] 本地catalog与项目索引均599，新增2026年39项unreviewed基础档案；旧560项保留，103原生研究版不变，awards.json=560与cases.json=98不混作全库目录。[x] /needs/与/needs-v2/由needs_research_page统一生成小好对话版，使用线上needs.js/css、localStorage gooddesign.needs.chat.v2和/needs/api/真实接口声明；本地未调用模型。[x] 方法库同步公共CSS，64项由冻结档案重建；并行品牌/展馆HTML与共享chrome改动保留。[x] 599/39筛选、URL参考带入、已有进度简报、移动需求/方法页实测通过且0模型请求；17项相关Python通过，1254页审计P0=0/P1=0。[x] 未部署、未推GitHub。应用中心线上显示15项而registry仍12项，登记待后续核对，不在本轮擅自修复。
+
 ## 165-169 四个互动独立应用（2026-11-17，已上线，GitHub=e0e8c61）
 [x] Playground拆为/lab/、/quest/、/studio/、/transfer/，应用中心8→12；实验A/B复盘、八关解锁、画布创作与迁移双侧映射全部上线，旧tab参数保留。[x] 165静态3+联合23+线上浏览器43通过，含暂停、两次实验、两关、标题拖动、PNG、迁移导出；四应用四宽度无溢出，站点审计1254页P0=0/P1=0。[x] 生产current=/var/www/gooddesign-site/releases/20261117-165-interactive-apps-fix1，15文件SHA全一致；目录URL采用302到index.html并保留$is_args$args，避免全局index与/inno代理冲突。回滚=/var/lib/innovation-design/release-backups/20261117-165-interactive-apps-fix1。详specs/165—169。
 
@@ -1132,3 +1138,11 @@ ML024第二轮收口：仅本轮27个代码/spec/计划文件提交3af9e8e，私
 2026-11-16用户明确全图原型一致优先：有原图须尽量保轮廓/比例/部件/配色，风格仅改变笔触光影背景；规范03-平台规划/20261116-配图原型一致性规范.md已存。52项当前场景映射建立对照队列output/image-fidelity-20261116/review-queue.json，尚未逐项完成核对，不冒全部一致。
 
 2026-11-16用户要求的绘画Skill已封装并公开服务器：skills/gooddesign-pixel-illustrations v1.0.0，12资源+manifest，ZIP453693B。核心原型准确优先，包含有图/无图/场景/批量流程、提示词、逐件验收、3示例、JSON任务/审核表与SHA检查。入口/inno/portal/skills/gooddesign-pixel-illustrations/，原始SKILL.md和ZIP可独立读取；在线12SHA/ZIP一致，1440/390无断图溢出，损坏探针能检出。仅16新增文件，原页/MCP/汇报SHA保留；源码构建已接入，包不含私钥或内部资料，不能自动授权正式写入/上线。详output/illustration-skill-20261116。
+
+2026-11-16用户追问首页星空回退：实时核157-museum-apps，发现157 CSS显式隐藏cosmos/control与灰背景、museum-hero.css尾加载再次盖foyer。已三文件局部恢复星空，不回滚157精选内容；44星点可见，1440/390×减少动态四场景、暂停通过，无溢出，保原MCP/汇报/展区SHA，不切指针。备份starfield-restore；数字展馆入口设计建议见output/museum-home-recheck-20261116/design-direction.md，未全面改版。
+
+2026-11-16用户选好设计馆LOGO D并要求SVG：assets/brand/haoshejiguan-logo交付深蓝#081B50/反白/黑色完整标志及独立图标共6SVG。无域名、透明留白、四字Noto Sans SC600转路径，非嵌图/非字体依赖；图标高约字墨迹90%，页眉32/40与图标16/24/32渲染核看。OFL许可随包；ZIP与预览在output/haoshejiguan-logo-svg-20261116。用户未要求本轮替换线上，未部署。
+
+2026-11-16用户确认D标志上线：当前158-reviewed-project-covers及methods current共1316HTML公共品牌替换，6SVG+许可/CSS/共享chrome增强，共1325文件，完整备份20261116-logo-d。页眉/页脚好设计馆无域名，navy/white主题对应，SVGfavicon；36线上场景（9入口×1440/390×浅深）品牌无旧字/图均加载/无横向溢出，source构建同步，未切发布指针、未改数据/评分。详output/logo-launch-20261116/verification.json。
+
+2026-11-16按用户截图精修D字标：文字29→26.1墨迹高，与图标26.1等高；间距13.9→7.9；总viewBox174.573→155.6，页眉/页脚显示175→156px、手机140px。3版完整SVG深蓝/白/黑与公共缓存d2已发布，独立图标不变，整页内容不改，备份logo-compact。source/打包同步，详output/logo-compact-20261116。
