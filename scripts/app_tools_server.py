@@ -20,7 +20,8 @@ sys.path.insert(0, str(ROOT / 'scripts'))
 ASSETS = ROOT / 'extensions' / 'app-tools'
 
 import innovation_knowledge as ik  # noqa: E402
-import retrieval_eval_v1 as ev  # noqa: E402
+import project_pipeline as pp  # noqa: E402
+import research_workflow as rw  # noqa: E402
 
 LIBRARY = ROOT / '04-知识库' / '项目库'
 DOSSIER = 'https://haoshejiguan.com/dossier/?project='
@@ -42,11 +43,28 @@ def project_titles():
     return _TITLES
 
 
+def indexable_projects(library):
+    """枚举可建索引的项目：有当前研究版且版本完整；失败项目跳过不中断。"""
+    lib = Path(library)
+    ok = []
+    for d in sorted(lib.iterdir()):
+        if not d.is_dir():
+            continue
+        try:
+            p = pp.project(lib, d.name)
+            rev = 'research-%06d' % rw.current(p)['revision']
+            rw.check_version(p, rev)
+            ok.append((d.name, rev))
+        except Exception:
+            continue
+    return ok
+
+
 def indexes():
     """启动时一次性构建全部可检索项目的只读索引（冻结研究版）。"""
     global _INDEXES
     if _INDEXES is None:
-        ok, errors = ev.indexable_projects(LIBRARY)
+        ok = indexable_projects(LIBRARY)
         _INDEXES = {}
         for pid, rev in ok:
             try:
@@ -400,6 +418,8 @@ class Handler(SimpleHTTPRequestHandler):
         self.wfile.write(body)
 
     def _asset(self, name):
+        if '/' in name or '..' in name or not name:
+            return self._json({'error': 'not_found'}, 404)
         path = ASSETS / name
         if not path.is_file() or path.suffix not in ('.css', '.js'):
             return self._json({'error': 'not_found'}, 404)

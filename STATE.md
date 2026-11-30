@@ -1,5 +1,8 @@
 # State
 
+## 最新生产发布（2026-11-30，176 四款工具沉浸版上线）
+四款工具已在 https://haoshejiguan.com/tools/ 上线（公开只读）：迁移类比搜索/问题校准器/证据核对器/备课助手，双主题、真实进度流式。innovation-tools.service 跑在 18607（18784-18840 被并行服务密集占用，选端口须先 ss 查证）；nginx inno-root.conf 新增 /tools/（GET only + proxy_buffering off）。部署过程两次失败修复：retrieval_eval_v1 不在运行时 release（已内联 indexable_projects 进 app_tools_server）、备份目录复用冲突。线上验证：5 页面+资产 200、stats 返回真实 103 索引、NDJSON 流经 nginx 正常、/apps/ 无回归。回滚材料 release-backups/20261130-176-tools。
+
 ## 最新本地交付（2026-11-30，176四款工具沉浸版）
 175 方案经用户确认后完成开发：四款工具全部沉浸版，双主题（夜色对齐小D访谈+独立浅色纸张版，手动/系统/localStorage）。流式 NDJSON API（search_stream/check_stream）以真实遍历进度驱动动效，无假 loading。踩坑：setMet 取值层级 bug（id 在 <b> 上）经 Node 模拟定位修复；结果卡"不可见"为动画时序假象；校准器空卡残留已修。9 项单测+双主题+移动 390 浏览器验收通过。遗留：test_application_registry_111 期望 8 应用而 apps.json 为 12，系并行会话 165 提交态不一致，未代修。详 specs/176。服务本机 127.0.0.1:8893，未部署。
 
