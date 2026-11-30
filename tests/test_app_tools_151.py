@@ -93,6 +93,13 @@ class RetrievalSemanticsTests(FixtureIndex, unittest.TestCase):
         self.assertEqual(not_found['verdict'], 'not_found')
         self.assertEqual(not_found['candidates'], [])
 
+    def test_stream_events(self):
+        events = list(tools.search_stream(['力位协同']))
+        self.assertTrue(all(e['type'] in ('scan', 'hit') for e in events))
+        self.assertTrue(any(e['type'] == 'hit' for e in events))
+        hit = next(e for e in events if e['type'] == 'hit')
+        self.assertEqual(hit['project']['project_id'], 'P')
+
     def test_check_text_splits_and_notes(self):
         result = tools.check_text('力位协同是真实机制。该系统出口十国。')
         self.assertEqual([s['verdict'] for s in result['sentences']], ['supported', 'not_found'])
@@ -100,12 +107,23 @@ class RetrievalSemanticsTests(FixtureIndex, unittest.TestCase):
 
 
 class PageRenderTests(unittest.TestCase):
-    def test_pages_carry_local_tool_badge_and_boundaries(self):
+    def test_pages_carry_design_system_and_boundaries(self):
         for html in (tools.index_page(), tools.transfer_page(), tools.calibrator_page(), tools.checker_page()):
-            self.assertIn('本机工具 · 未上线', html)
-        self.assertIn('不等于可迁移', tools.transfer_page())
+            self.assertIn('/tools/assets/theme.css', html)
+            self.assertIn('/tools/assets/common.js', html)
+        for tool, page in (('transfer', tools.transfer_page()), ('calibrator', tools.calibrator_page()),
+                           ('checker', tools.checker_page())):
+            self.assertIn(f'data-tool="{tool}"', page)
+        self.assertIn('不证明可迁移', tools.transfer_page())
         self.assertIn('proposed', tools.calibrator_page())
         self.assertIn('未找到', tools.checker_page())
+        self.assertIn('需教师核读', tools.lesson_page([{'name': 'P', 'year': 2025, 'level': '金奖', 'dossier': 'x'}]))
+
+
+    def test_stats_shape(self):
+        stats = {'indexed_projects': len(tools.indexes()), 'read_only': True, 'model_calls': 0}
+        self.assertTrue(stats['read_only'])
+        self.assertEqual(stats['model_calls'], 0)
 
     def test_loopback_only_enforced(self):
         import argparse

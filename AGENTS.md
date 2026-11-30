@@ -432,3 +432,16 @@ ML-029方法页标准与三类标杆：方法页标准-v1及specs/ML-029定义�
 140应用创意实验室：20个应用创意按四人群分组（公众展馆/教育/企业研究/开发者Agent），每个落真实底座不虚构能力。scripts/build_app_lab.py从真实数据（awards年度分布与金奖名、能力地图28项、IM-PD-001五步骤、割胶基线）生成单文件离线页output/app-lab/index.html（不入Git），20个概念demo均可交互、0模型调用、页面与demo带"概念演示·未上线"。demo不做真功能；哪些进apps.json由用户点名后走111流程。本地预览8899。
 
 151四款工具M1：scripts/app_tools_server.py本机回环只读服务（8893，GET only，0模型调用）。/tools/transfer/跨103研究版归一化检索（候选unknown语义+证据徽章+档案深链，零命中显式预警）；/tools/calibrator/三步追问生成全proposed骨架可下载可带入检索；/tools/checker/分句+子句4字滑窗（步长2上限20）三态判定可导出；/tools/lesson/金奖优先24项目×三学段活动单骨架可打印。实测修正：仿形/力位协同/限深实际命中深孔直线度与高性能抛光（非2025-00，046测试只断言流程）；2025-00真实源语汇为钻取/软袋/月壤/层序；改写句未命中是110词表差距的真实呈现，如实标注。test_app_tools_151七项通过；未部署。
+
+171沉浸创新馆：独立extensions/immersive-gallery与build_immersive_gallery_171，输出output/immersive-gallery，预览8901。八件真实展品空间漫游+599项目按年份/奖项/固定ID的星图，不伪造工程模型、语义相似度或评分；复用本地Three.js r128，0模型0写库。未进apps.json、未部署；桌面/手机人工验收与5项静态测试通过，Playwright脚本待Chromium环境运行。
+
+172项目任务世界：jiaolong.html是“进入单个项目”的纵向样板，深海环境+外部结构+四设计点+独立载人舱，171蛟龙号详情可进入。模型只按题录类型/数量作艺术示意，位置、尺寸、仪器和流体效果不作工程声明；后续项目复用交互骨架但不得简单换皮。171+172合计9项静态测试与桌面/手机人工走查通过，未部署，Playwright待Chromium环境。
+
+173高保真外观：jiaolong-model.js按原始照片建立Lathe流线船体、红色上部/X尾翼、蛟龙与国旗、七导管推进器、舷窗、扶手传感器、双机械臂、采样托盘和设备篮，原图对照为1200×800公共图。三轮校正后桌面/390手机通过，只能称照片外观复原，不能冒称原始CAD、准确尺寸或遮挡结构；未部署，Playwright待环境。
+
+174嫦娥项目空间：chang-e.html/css/js/model.js包含金色着陆器、月面、钻取子系统、双螺旋阶梯钻具、双管单袋剖视、层序样芯和就位/钻进/提芯/封装四段过程。重点是钻取采样系统而非整艘探测器，动作只作过程示意；剖视自动进入提芯观察位置。171—174合计16项静态测试、26构建文件，桌面/手机人工通过，未部署，Playwright待环境。
+
+
+ML-030方法库生产同步：/methods/已上线能力地图、方法页标准、R17/R02/R52标杆、公开Skill与JSON。生产release=20261130-ML030-method-public-sync，以20261126-144-claude-method-skill-fixes为基线只覆盖15文件；R23/R36/R48不变，runtime/MCP/数据库/nginx未动。新页面由build_method_public_sync生成，build_method_reader纳入后续构建；发布用package/activate_method_sync_030白名单与回滚。公网77 URL、服务器14检查、P0/P1=0及桌面/390通过，详ML-030验收。候选地图/标杆不等于生产自动执行或效果证明。
+
+176四款工具沉浸版：extensions/app-tools/theme.css双主题（夜色对齐小D访谈+独立浅色纸张工作台，手动+系统+localStorage）与common.js（GDT.setMet兼容id在<b>上、粒子背景reduced-motion不启动、全局错误横幅）。app_tools_server.py新增/tools/api/stats与NDJSON流式search_stream/check_stream（真实遍历进度驱动扫描带与逐句翻开，无假loading，耗时两位小数真实值）。四页面全部沉浸版：迁移搜索扫描带103光点+结果卡、校准器四步卡片+PROPOSED印章（完成时隐藏空qcard）、核对器三态流式、备课24金奖项目+学段分段+落版+打印纸张版。9项单测+双主题+移动390验收通过；未部署。
