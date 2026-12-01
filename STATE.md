@@ -1,5 +1,11 @@
 # State
 
+## 最新生产发布（2026-12-01，应用中心 16 应用与 P0 真源合一）
+复盘 P0 已修：小D 展厅/企业需求 Agent/小D 访谈三个应用的 Manifest 从生产页面回迁进 apps.json（原样保留），新增第 16 个应用「好设计工具」（/tools/，live，四款工具入口）。schema 的 evidence.case_ids 放宽 minItems=0（试点应用可无案例）；渲染器详情弹层对空案例隐藏案例条而非报错；新增 111 一致性测试锁定页面内嵌集合==注册表集合，防止再分裂。发布 20261201-16apps（收窄 inno/apps 三文件；跨盘硬链接失败改 /data 同盘克隆）。线上实测：页面 16 卡、registry 16 应用、集合相等、/tools/ 与 /apps/ 200。25 项相关回归通过。注意：apps.json 是全站共享真源，后续会话增补应用必须同步重建 registry 并经 111 一致性测试。
+
+## ML-031 64方法论证卡与生产Agent判断参考（2026-11-30，已上线）
+生产方法库与MCP均为20261130-ML031-method-guidance-retry2。新增https://haoshejiguan.com/methods/guidance/及64详情/64 JSON论证卡、索引与入口，远程只读工具由12升13并新增inno_read_method_guidance，本机stdio 15。137 URL 200、生产stdio R17实读、远程capabilities 13/read_only、P0/P1=0及桌面/390通过；静态变更134（CSS同字节）、MCP变更68，R23/R36/R48不变。/mcp/单页另为20261130-ML031-mcp-guide-retry1。备份同名release-backups，详ML-031验收。数据库未改，未提交或推送Git；判断参考不等于自动推荐、专家或工程效果。
+
 ## 最新生产发布（2026-11-30，176 四款工具沉浸版上线）
 四款工具已在 https://haoshejiguan.com/tools/ 上线（公开只读）：迁移类比搜索/问题校准器/证据核对器/备课助手，双主题、真实进度流式。innovation-tools.service 跑在 18607（18784-18840 被并行服务密集占用，选端口须先 ss 查证）；nginx inno-root.conf 新增 /tools/（GET only + proxy_buffering off）。部署过程两次失败修复：retrieval_eval_v1 不在运行时 release（已内联 indexable_projects 进 app_tools_server）、备份目录复用冲突。线上验证：5 页面+资产 200、stats 返回真实 103 索引、NDJSON 流经 nginx 正常、/apps/ 无回归。回滚材料 release-backups/20261130-176-tools。
 

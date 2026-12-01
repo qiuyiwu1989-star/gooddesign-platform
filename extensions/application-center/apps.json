@@ -69,6 +69,73 @@
   },
   {
     "schema_version": "gd-app-0.1",
+    "id": "littled",
+    "title": "小D 展厅",
+    "kind": "content_experience",
+    "category": "experience",
+    "user": "展厅来宾与讲解员",
+    "audience": [
+      "展厅来宾",
+      "参观团",
+      "讲解员"
+    ],
+    "task": "语音导览与讲解",
+    "status": "pilot",
+    "status_label": "试点运行",
+    "summary": "小D 在展厅大屏上用语音和来宾对话：介绍好设计馆，播放项目讲解，按来宾的问题调出项目档案和应用；不在展项里的问题也可以直接问。讲解员可以用手机遥控翻页、切换展项。由未来设计实验室开发。",
+    "output": "现场语音讲解、项目讲解幻灯片、展示屏页面",
+    "outputs": [
+      "现场语音讲解",
+      "项目讲解",
+      "展示屏页面"
+    ],
+    "route": {
+      "catalog": "/apps/",
+      "detail": null,
+      "runtime": "/littled/"
+    },
+    "action": "打开小D 展厅",
+    "inputs": [
+      "ProjectRef",
+      "ExhibitContentRef",
+      "EvidenceBoundary"
+    ],
+    "capabilities": {
+      "mcp_status": "not_connected",
+      "mcp_tools": [],
+      "engine": null,
+      "engine_status": "not_connected",
+      "writes": "none"
+    },
+    "permissions": {
+      "public_read": true,
+      "requires_login": false,
+      "tenant_isolation": false,
+      "mcp_access": "none"
+    },
+    "evidence": {
+      "case_ids": [],
+      "must_show_boundary": true,
+      "forbidden_claims": [
+        "engineering_validated",
+        "expert_reviewed",
+        "customer_confirmed"
+      ]
+    },
+    "release": {
+      "requires": [
+        "schema_check",
+        "desktop_1440_check",
+        "mobile_390_check",
+        "dark_mode_check",
+        "rollback_ready"
+      ]
+    },
+    "value": "展厅大屏上的语音讲解员，边聊边调出项目和讲解",
+    "developer": "未来设计实验室"
+  },
+  {
+    "schema_version": "gd-app-0.1",
     "id": "education",
     "title": "科技教育",
     "kind": "learning_app",
@@ -540,6 +607,157 @@
   },
   {
     "schema_version": "gd-app-0.1",
+    "id": "enterprise-agent",
+    "title": "企业需求 Agent",
+    "kind": "enterprise_program",
+    "category": "innovation",
+    "user": "企业与产业园区",
+    "audience": [
+      "企业",
+      "产业园区",
+      "服务机构"
+    ],
+    "task": "研判企业潜在需求",
+    "status": "pilot",
+    "status_label": "试点运行",
+    "summary": "输入一个企业名，联网取证，结合好设计 560 个获奖项目案例和 64 种设计方法，生成潜在需求研判与好设计创新合作提案；所有判断标注依据与待核实项。",
+    "output": "企业潜在需求研判、创新合作提案",
+    "outputs": [
+      "企业潜在需求研判",
+      "创新合作提案"
+    ],
+    "route": {
+      "catalog": "/apps/",
+      "detail": null,
+      "runtime": "/enterprise-agent/"
+    },
+    "action": "打开企业需求Agent",
+    "inputs": [
+      "RegionProfile",
+      "EnterpriseRef",
+      "ProductRef",
+      "ProblemBrief"
+    ],
+    "capabilities": {
+      "mcp_status": "planned",
+      "mcp_tools": [
+        "inno_search_projects",
+        "inno_search_methods",
+        "inno_read_project",
+        "inno_read_method",
+        "inno_prepare_research"
+      ],
+      "engine": "GD-CRE-0.1",
+      "engine_status": "planned",
+      "writes": "none"
+    },
+    "permissions": {
+      "public_read": true,
+      "requires_login": false,
+      "tenant_isolation": false,
+      "mcp_access": "planned_read_only"
+    },
+    "evidence": {
+      "case_ids": [],
+      "must_show_boundary": true,
+      "forbidden_claims": [
+        "customer_confirmed",
+        "engineering_validated",
+        "expert_reviewed",
+        "public",
+        "training_authorized"
+      ]
+    },
+    "release": {
+      "requires": [
+        "schema_check",
+        "desktop_1440_check",
+        "mobile_390_check",
+        "dark_mode_check",
+        "mcp_contract_check",
+        "rollback_ready"
+      ]
+    },
+    "value": "输入企业名，生成需求研判与合作提案",
+    "developer": "好设计团队"
+  },
+  {
+    "schema_version": "gd-app-0.1",
+    "id": "interview",
+    "title": "小D 企业创新访谈",
+    "kind": "enterprise_program",
+    "category": "innovation",
+    "user": "企业与来访嘉宾",
+    "audience": [
+      "企业",
+      "政府与园区",
+      "展厅来宾"
+    ],
+    "task": "访谈挖掘创新需求",
+    "status": "pilot",
+    "status_label": "试点运行",
+    "summary": "小D 以语音或文字和来宾对话，边聊边调用好设计案例与方法，梳理企业的创新需求，结束时生成一份访谈报告；需要深入研判时可转给企业需求 Agent。由 PCJ0 团队开发。",
+    "output": "企业创新访谈报告",
+    "outputs": [
+      "企业创新访谈报告"
+    ],
+    "route": {
+      "catalog": "/apps/",
+      "detail": null,
+      "runtime": "/interview/"
+    },
+    "action": "打开小D 访谈",
+    "inputs": [
+      "RegionProfile",
+      "EnterpriseRef",
+      "ProductRef",
+      "ProblemBrief"
+    ],
+    "capabilities": {
+      "mcp_status": "planned",
+      "mcp_tools": [
+        "inno_search_projects",
+        "inno_search_methods",
+        "inno_read_project",
+        "inno_read_method",
+        "inno_prepare_research"
+      ],
+      "engine": "GD-CRE-0.1",
+      "engine_status": "planned",
+      "writes": "none"
+    },
+    "permissions": {
+      "public_read": true,
+      "requires_login": false,
+      "tenant_isolation": false,
+      "mcp_access": "planned_read_only"
+    },
+    "evidence": {
+      "case_ids": [],
+      "must_show_boundary": true,
+      "forbidden_claims": [
+        "customer_confirmed",
+        "engineering_validated",
+        "expert_reviewed",
+        "public",
+        "training_authorized"
+      ]
+    },
+    "release": {
+      "requires": [
+        "schema_check",
+        "desktop_1440_check",
+        "mobile_390_check",
+        "dark_mode_check",
+        "mcp_contract_check",
+        "rollback_ready"
+      ]
+    },
+    "value": "和小D 对话，挖出企业创新需求，生成访谈报告",
+    "developer": "PCJ0 团队"
+  },
+  {
+    "schema_version": "gd-app-0.1",
     "id": "xray",
     "title": "拆解实验室",
     "kind": "interactive_exhibit",
@@ -566,46 +784,46 @@
       "runtime": "/museum/x-ray"
     },
     "action": "进入拆解实验室",
-      "inputs": [
-        "ProjectRef",
-        "ExhibitContentRef",
-        "EvidenceBoundary"
+    "inputs": [
+      "ProjectRef",
+      "ExhibitContentRef",
+      "EvidenceBoundary"
+    ],
+    "capabilities": {
+      "mcp_status": "not_connected",
+      "mcp_tools": [],
+      "engine": null,
+      "engine_status": "not_connected",
+      "writes": "client_local"
+    },
+    "permissions": {
+      "public_read": true,
+      "requires_login": false,
+      "tenant_isolation": false,
+      "mcp_access": "none"
+    },
+    "evidence": {
+      "case_ids": [
+        "x-ray"
       ],
-      "capabilities": {
-        "mcp_status": "not_connected",
-        "mcp_tools": [],
-        "engine": null,
-        "engine_status": "not_connected",
-        "writes": "client_local"
-      },
-      "permissions": {
-        "public_read": true,
-        "requires_login": false,
-        "tenant_isolation": false,
-        "mcp_access": "none"
-      },
-      "evidence": {
-        "case_ids": [
-          "x-ray"
-        ],
-        "must_show_boundary": true,
-        "forbidden_claims": [
-          "engineering_validated",
-          "expert_reviewed",
-          "customer_confirmed"
-        ]
-      },
-      "release": {
-        "requires": [
-          "schema_check",
-          "desktop_1440_check",
-          "mobile_390_check",
-          "dark_mode_check",
-          "rollback_ready"
-        ]
-      },
-      "value": "把获奖装备拆开看，理解结构、原理与设计取舍",
-      "developer": "好设计团队"
+      "must_show_boundary": true,
+      "forbidden_claims": [
+        "engineering_validated",
+        "expert_reviewed",
+        "customer_confirmed"
+      ]
+    },
+    "release": {
+      "requires": [
+        "schema_check",
+        "desktop_1440_check",
+        "mobile_390_check",
+        "dark_mode_check",
+        "rollback_ready"
+      ]
+    },
+    "value": "把获奖装备拆开看，理解结构、原理与设计取舍",
+    "developer": "好设计团队"
   },
   {
     "schema_version": "gd-app-0.1",
@@ -614,20 +832,65 @@
     "kind": "experiment_lab",
     "category": "experience",
     "user": "公众与教育",
-    "audience": ["公众", "学生", "教育工作者"],
+    "audience": [
+      "公众",
+      "学生",
+      "教育工作者"
+    ],
     "task": "操作实验并复盘",
     "status": "live",
     "status_label": "已上线",
     "summary": "调整真实参数，观察钻取过程，比较两次实验的参数、样芯、风险与能耗。",
     "output": "实验过程、A/B复盘、设计观察卡",
-    "outputs": ["实验过程", "A/B复盘", "设计观察卡"],
-    "route": {"catalog": "/apps/", "detail": null, "runtime": "/lab/"},
+    "outputs": [
+      "实验过程",
+      "A/B复盘",
+      "设计观察卡"
+    ],
+    "route": {
+      "catalog": "/apps/",
+      "detail": null,
+      "runtime": "/lab/"
+    },
     "action": "开始实验",
-    "inputs": ["ExperimentParameters", "SimulationResult", "EvidenceBoundary"],
-    "capabilities": {"mcp_status": "not_connected", "mcp_tools": [], "engine": null, "engine_status": "not_connected", "writes": "client_local"},
-    "permissions": {"public_read": true, "requires_login": false, "tenant_isolation": false, "mcp_access": "none"},
-    "evidence": {"case_ids": ["chang-e"], "must_show_boundary": true, "forbidden_claims": ["engineering_validated", "expert_reviewed", "model_called"]},
-    "release": {"requires": ["schema_check", "desktop_1440_check", "mobile_390_check", "dark_mode_check", "rollback_ready"]},
+    "inputs": [
+      "ExperimentParameters",
+      "SimulationResult",
+      "EvidenceBoundary"
+    ],
+    "capabilities": {
+      "mcp_status": "not_connected",
+      "mcp_tools": [],
+      "engine": null,
+      "engine_status": "not_connected",
+      "writes": "client_local"
+    },
+    "permissions": {
+      "public_read": true,
+      "requires_login": false,
+      "tenant_isolation": false,
+      "mcp_access": "none"
+    },
+    "evidence": {
+      "case_ids": [
+        "chang-e"
+      ],
+      "must_show_boundary": true,
+      "forbidden_claims": [
+        "engineering_validated",
+        "expert_reviewed",
+        "model_called"
+      ]
+    },
+    "release": {
+      "requires": [
+        "schema_check",
+        "desktop_1440_check",
+        "mobile_390_check",
+        "dark_mode_check",
+        "rollback_ready"
+      ]
+    },
     "value": "做一次实验，看见设计如何权衡",
     "developer": "好设计团队"
   },
@@ -638,20 +901,65 @@
     "kind": "visit_quest",
     "category": "experience",
     "user": "公众与教育",
-    "audience": ["公众", "学生", "教育工作者"],
+    "audience": [
+      "公众",
+      "学生",
+      "教育工作者"
+    ],
     "task": "沿线索解锁项目",
     "status": "live",
     "status_label": "已上线",
     "summary": "通过八关线索、判断和解释逐步解锁真实项目，保存个人观展进度。",
     "output": "八关探索、任务进度、研学任务单",
-    "outputs": ["八关探索", "任务进度", "研学任务单"],
-    "route": {"catalog": "/apps/", "detail": null, "runtime": "/quest/"},
+    "outputs": [
+      "八关探索",
+      "任务进度",
+      "研学任务单"
+    ],
+    "route": {
+      "catalog": "/apps/",
+      "detail": null,
+      "runtime": "/quest/"
+    },
     "action": "开始观展任务",
-    "inputs": ["ProjectRef", "QuestProgress", "EvidenceBoundary"],
-    "capabilities": {"mcp_status": "not_connected", "mcp_tools": [], "engine": null, "engine_status": "not_connected", "writes": "client_local"},
-    "permissions": {"public_read": true, "requires_login": false, "tenant_isolation": false, "mcp_access": "none"},
-    "evidence": {"case_ids": ["x-ray"], "must_show_boundary": true, "forbidden_claims": ["engineering_validated", "expert_reviewed", "model_called"]},
-    "release": {"requires": ["schema_check", "desktop_1440_check", "mobile_390_check", "dark_mode_check", "rollback_ready"]},
+    "inputs": [
+      "ProjectRef",
+      "QuestProgress",
+      "EvidenceBoundary"
+    ],
+    "capabilities": {
+      "mcp_status": "not_connected",
+      "mcp_tools": [],
+      "engine": null,
+      "engine_status": "not_connected",
+      "writes": "client_local"
+    },
+    "permissions": {
+      "public_read": true,
+      "requires_login": false,
+      "tenant_isolation": false,
+      "mcp_access": "none"
+    },
+    "evidence": {
+      "case_ids": [
+        "x-ray"
+      ],
+      "must_show_boundary": true,
+      "forbidden_claims": [
+        "engineering_validated",
+        "expert_reviewed",
+        "model_called"
+      ]
+    },
+    "release": {
+      "requires": [
+        "schema_check",
+        "desktop_1440_check",
+        "mobile_390_check",
+        "dark_mode_check",
+        "rollback_ready"
+      ]
+    },
     "value": "沿着线索，解锁八件国之重器",
     "developer": "好设计团队"
   },
@@ -662,20 +970,65 @@
     "kind": "design_studio",
     "category": "experience",
     "user": "公众与创作者",
-    "audience": ["公众", "学生", "设计创作者"],
+    "audience": [
+      "公众",
+      "学生",
+      "设计创作者"
+    ],
     "task": "创作并导出设计作品",
     "status": "live",
     "status_label": "已上线",
     "summary": "选择真实项目图片，编辑问题、说明、主题与标题位置，导出PNG或分享作品链接。",
     "output": "作品草稿、PNG图片、分享链接",
-    "outputs": ["作品草稿", "PNG图片", "分享链接"],
-    "route": {"catalog": "/apps/", "detail": null, "runtime": "/studio/"},
+    "outputs": [
+      "作品草稿",
+      "PNG图片",
+      "分享链接"
+    ],
+    "route": {
+      "catalog": "/apps/",
+      "detail": null,
+      "runtime": "/studio/"
+    },
     "action": "开始创作",
-    "inputs": ["ProjectRef", "DesignDraft", "EvidenceBoundary"],
-    "capabilities": {"mcp_status": "not_connected", "mcp_tools": [], "engine": null, "engine_status": "not_connected", "writes": "client_local"},
-    "permissions": {"public_read": true, "requires_login": false, "tenant_isolation": false, "mcp_access": "none"},
-    "evidence": {"case_ids": ["chang-e"], "must_show_boundary": true, "forbidden_claims": ["engineering_validated", "expert_reviewed", "public"]},
-    "release": {"requires": ["schema_check", "desktop_1440_check", "mobile_390_check", "dark_mode_check", "rollback_ready"]},
+    "inputs": [
+      "ProjectRef",
+      "DesignDraft",
+      "EvidenceBoundary"
+    ],
+    "capabilities": {
+      "mcp_status": "not_connected",
+      "mcp_tools": [],
+      "engine": null,
+      "engine_status": "not_connected",
+      "writes": "client_local"
+    },
+    "permissions": {
+      "public_read": true,
+      "requires_login": false,
+      "tenant_isolation": false,
+      "mcp_access": "none"
+    },
+    "evidence": {
+      "case_ids": [
+        "chang-e"
+      ],
+      "must_show_boundary": true,
+      "forbidden_claims": [
+        "engineering_validated",
+        "expert_reviewed",
+        "public"
+      ]
+    },
+    "release": {
+      "requires": [
+        "schema_check",
+        "desktop_1440_check",
+        "mobile_390_check",
+        "dark_mode_check",
+        "rollback_ready"
+      ]
+    },
     "value": "把灵感，做成一张自己的作品",
     "developer": "好设计团队"
   },
@@ -686,21 +1039,143 @@
     "kind": "transfer_research",
     "category": "innovation",
     "user": "企业与研究人员",
-    "audience": ["企业研究人员", "创新顾问", "教育工作者"],
+    "audience": [
+      "企业研究人员",
+      "创新顾问",
+      "教育工作者"
+    ],
     "task": "形成迁移假设与验证计划",
     "status": "live",
     "status_label": "已上线",
     "summary": "把项目机制、目标产业、真实问题、差异未知和验证步骤组织成可交接的研究上下文。",
     "output": "双侧映射、差异未知、验证计划",
-    "outputs": ["双侧映射", "差异未知", "验证计划"],
-    "route": {"catalog": "/apps/", "detail": null, "runtime": "/transfer/"},
+    "outputs": [
+      "双侧映射",
+      "差异未知",
+      "验证计划"
+    ],
+    "route": {
+      "catalog": "/apps/",
+      "detail": null,
+      "runtime": "/transfer/"
+    },
     "action": "开始迁移研究",
-    "inputs": ["ProjectRef", "MechanismRef", "IndustryProblem", "EvidenceBoundary"],
-    "capabilities": {"mcp_status": "not_connected", "mcp_tools": [], "engine": null, "engine_status": "not_connected", "writes": "client_local"},
-    "permissions": {"public_read": true, "requires_login": false, "tenant_isolation": false, "mcp_access": "none"},
-    "evidence": {"case_ids": ["rubber-tapping"], "must_show_boundary": true, "forbidden_claims": ["approved", "confirmed", "engineering_validated", "recommendations"]},
-    "release": {"requires": ["schema_check", "desktop_1440_check", "mobile_390_check", "dark_mode_check", "rollback_ready"]},
+    "inputs": [
+      "ProjectRef",
+      "MechanismRef",
+      "IndustryProblem",
+      "EvidenceBoundary"
+    ],
+    "capabilities": {
+      "mcp_status": "not_connected",
+      "mcp_tools": [],
+      "engine": null,
+      "engine_status": "not_connected",
+      "writes": "client_local"
+    },
+    "permissions": {
+      "public_read": true,
+      "requires_login": false,
+      "tenant_isolation": false,
+      "mcp_access": "none"
+    },
+    "evidence": {
+      "case_ids": [
+        "rubber-tapping"
+      ],
+      "must_show_boundary": true,
+      "forbidden_claims": [
+        "approved",
+        "confirmed",
+        "engineering_validated",
+        "recommendations"
+      ]
+    },
+    "release": {
+      "requires": [
+        "schema_check",
+        "desktop_1440_check",
+        "mobile_390_check",
+        "dark_mode_check",
+        "rollback_ready"
+      ]
+    },
     "value": "从项目证据，走到可验证的新方向",
+    "developer": "好设计团队"
+  },
+  {
+    "schema_version": "gd-app-0.1",
+    "id": "tools",
+    "title": "好设计工具",
+    "kind": "research_tools",
+    "category": "innovation",
+    "user": "企业、研究人员与教师",
+    "audience": [
+      "企业研究人员",
+      "创新顾问",
+      "教师"
+    ],
+    "task": "检索、校准、核对与备课",
+    "status": "live",
+    "status_label": "已上线",
+    "summary": "迁移类比搜索、问题校准器、证据核对器、备课助手四款工具，全部真实数据驱动、0 次模型调用。",
+    "output": "类比候选、问题简报骨架、核对记录、活动单骨架",
+    "outputs": [
+      "类比候选",
+      "问题简报骨架",
+      "核对记录",
+      "活动单骨架"
+    ],
+    "route": {
+      "catalog": "/apps/",
+      "detail": null,
+      "runtime": "/tools/"
+    },
+    "action": "打开好设计工具",
+    "inputs": [
+      "ProblemBrief",
+      "ProjectRef",
+      "EvidenceBoundary"
+    ],
+    "capabilities": {
+      "mcp_status": "planned",
+      "mcp_tools": [
+        "inno_search_projects",
+        "inno_read_project",
+        "inno_read_evidence"
+      ],
+      "engine": null,
+      "engine_status": "not_applicable",
+      "writes": "none"
+    },
+    "permissions": {
+      "public_read": true,
+      "requires_login": false,
+      "tenant_isolation": false,
+      "mcp_access": "planned_read_only"
+    },
+    "evidence": {
+      "case_ids": [
+        "chang-e"
+      ],
+      "must_show_boundary": true,
+      "forbidden_claims": [
+        "engineering_validated",
+        "expert_reviewed",
+        "customer_confirmed",
+        "recommendations"
+      ]
+    },
+    "release": {
+      "requires": [
+        "schema_check",
+        "desktop_1440_check",
+        "mobile_390_check",
+        "dark_mode_check",
+        "rollback_ready"
+      ]
+    },
+    "value": "找类比、校准问题、核对证据、写课案，一站完成",
     "developer": "好设计团队"
   }
 ]

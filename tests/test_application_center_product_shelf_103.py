@@ -29,7 +29,7 @@ class ApplicationCenterProductShelf103Tests(unittest.TestCase):
             self.assertIn(marker, text)
         data_text = text.split('id="app-data">', 1)[1].split('</script>', 1)[0]
         data = json.loads(data_text)
-        self.assertEqual(len(data['apps']), 8)
+        self.assertEqual(len(data['apps']), 16)
         self.assertEqual(len(data['cases']), 6)
         self.assertEqual(data['case_map']['education'], 'chang-e')
         self.assertEqual(data['case_map']['regional'], 'yuhuan')

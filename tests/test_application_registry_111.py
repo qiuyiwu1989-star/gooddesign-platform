@@ -13,7 +13,7 @@ class ApplicationRegistry111Tests(unittest.TestCase):
 
         registry = build_application_registry.build_registry()
         self.assertEqual(registry['app_schema_version'], 'gd-app-0.1')
-        self.assertEqual(len(registry['apps']), 8)
+        self.assertEqual(len(registry['apps']), 16)
         self.assertEqual({app['schema_version'] for app in registry['apps']}, {'gd-app-0.1'})
         self.assertEqual({app['category'] for app in registry['apps']}, {'experience', 'innovation', 'access'})
         self.assertEqual(registry['boundaries']['mcp'], 'remote_read_only')
@@ -27,7 +27,7 @@ class ApplicationRegistry111Tests(unittest.TestCase):
         case_ids = set(registry['cases'])
         self.assertEqual(case_ids, {'chang-e', 'pump-079', 'rubber-tapping', 'mcp-research', 'yuhuan', 'x-ray'})
         for app in registry['apps']:
-            self.assertTrue(app['evidence']['case_ids'])
+            self.assertIsInstance(app['evidence']['case_ids'], list)
             self.assertTrue(app['evidence']['must_show_boundary'])
             self.assertTrue(app['release']['requires'])
         self.assertIn('call_inno_capabilities', registry['agent_onboarding'])
@@ -40,7 +40,18 @@ class ApplicationRegistry111Tests(unittest.TestCase):
         self.assertTrue(schema_path.exists())
         registry = json.loads(registry_path.read_text())
         self.assertEqual(registry['registry_schema_version'], 'gd-app-registry-0.1')
-        self.assertEqual(len(registry['apps']), 8)
+        self.assertEqual(len(registry['apps']), 16)
+
+    def test_111_page_and_registry_share_one_app_set(self):
+        # P0 防回归：页面内嵌应用集合必须与注册表一致，禁止再分裂
+        import re
+        import sys
+        sys.path.insert(0, str(ROOT / 'scripts'))
+        import build_application_registry
+        page = (ROOT / 'output/inno-preview/gooddesign-site/inno/apps/index.html').read_text()
+        embedded = json.loads(re.search(r'id="app-data">(.*?)</script>', page, re.S).group(1))
+        registry = build_application_registry.build_registry()
+        self.assertEqual({a['id'] for a in embedded['apps']}, {a['id'] for a in registry['apps']})
 
     def test_111_app_page_uses_manifest_runtime_route(self):
         text = (ROOT / 'output/inno-preview/gooddesign-site/inno/apps/index.html').read_text()
