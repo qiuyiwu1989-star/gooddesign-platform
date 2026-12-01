@@ -138,7 +138,7 @@ def decorate(path, relative):
     if relative.as_posix() in {'categories.html', 'x-ray.html', 'playground.html'} and '<base href=' not in text:
         text = text.replace('<head>', '<head><base href="/inno/legacy/">', 1)
     if relative.as_posix() == 'inno/museum/index.html':
-        text = text.replace('</head>', '<link rel="stylesheet" href="/inno/portal/museum-polish.css?v=20261116-157">' + '</head>', 1)
+        text = text.replace('</head>', '<link rel="stylesheet" href="/inno/portal/museum-polish.css?v=20261116-star-restore">' + '</head>', 1)
         text = text.replace('</body>', '<script src="/inno/portal/museum-polish.js?v=20261116-157" defer></script></body>', 1)
     if relative.as_posix() in {'inno/museum/index.html', 'categories.html', 'hall.html', 'laureates.html', 'connect.html', 'playground.html', 'award.html'}:
         text = text.replace('</body>', '<script src="/inno/portal/museum-scenes.js?v=20261116-3" defer></script></body>', 1)
@@ -148,6 +148,7 @@ def decorate(path, relative):
     from project_cover_display import rewrite_html
     text = rewrite_html(text)
     text = replace_chrome(text, navigation_target(relative))
+    text = text.replace('</head>', '<link rel="stylesheet" data-gd-brand-style href="/inno/portal/brand-lockup.css?v=d2"><link rel="icon" href="/inno/portal/brand/haoshejiguan-logo/haoshejiguan-mark-navy.svg?v=d1" type="image/svg+xml"></head>', 1)
     url = canonical_url(relative)
     if url and 'rel="canonical"' not in text:
         text = text.replace('</head>', f'<link rel="canonical" href="{url}"></head>', 1)
@@ -157,7 +158,7 @@ def decorate(path, relative):
     text = re.sub(r'<html([^>]*)>', lambda match: '<html' + match.group(1) + ' data-gd-family="' + kind + '">', text, count=1)
     text = re.sub(r'<h1>(.*?)</h1>', lambda match: '<h1>' + re.sub(r'(?<=[a-z])(?=[A-Z])', '<wbr>', match.group(1)) + '</h1>', text, flags=re.S)
     if relative.as_posix() in ('inno/museum/index.html', 'categories.html'):
-        text = text.replace('</head>', '<link rel="stylesheet" href="/inno/portal/museum-hero.css"></head>', 1)
+        text = text.replace('</head>', '<link rel="stylesheet" href="/inno/portal/museum-hero.css?v=20261116-star-restore"></head>', 1)
     path.write_text(text, encoding='utf-8')
 
 
@@ -222,9 +223,13 @@ def build():
             shutil.copy2(source, OUT / 'inno/portal' / name)
     for name in ['needs.css', 'needs.js', 'method-catalog.json']:
         shutil.copy2(ROOT / 'extensions/needs-research' / name, OUT / 'inno/portal' / name)
+    for target in (OUT / 'inno/catalog.json', OUT / 'inno/portal/catalog.json'):
+        shutil.copy2(ROOT / 'extensions/project-portal/catalog.json', target)
     shutil.copytree(ROOT / 'extensions/project-portal/covers', OUT / 'inno/portal/covers', dirs_exist_ok=True)
     from build_illustration_skill import build as build_illustration_skill
     build_illustration_skill(OUT / 'inno/portal/skills')
+    shutil.copy2(ROOT / 'extensions/design-system/brand-lockup.css', OUT / 'inno/portal/brand-lockup.css')
+    shutil.copytree(ROOT / 'assets/brand/haoshejiguan-logo', OUT / 'inno/portal/brand/haoshejiguan-logo', dirs_exist_ok=True)
     shutil.copy2(ROOT / 'extensions/design-system/museum-scenes.js', OUT / 'inno/portal/museum-scenes.js')
     for name in ('museum-zone-ui.css', 'museum-zone-ui.js'):
         shutil.copy2(ROOT / 'extensions/design-system' / name, OUT / 'inno/portal' / name)
@@ -250,21 +255,9 @@ def build():
     museum = museum.replace('四种身份，四种讲法。<br>一件展品，<i>四种顿悟</i>。', '从一件展品，<br><i>继续提出问题。</i>')
     museum = museum.replace('导览员「好设计助手」：公众讲故事、学生讲原理、设计师讲方法、企业讲迁移。点亮深度推理模式，还能做技术迁移分析与对比评估。', '导览员小好陪你找项目、读方法、核证据。从公开展项进入真实档案，继续理解设计背后的选择。')
     write('inno/museum/index.html', museum)
-    write('inno/needs/index.html', needs_research_page.page())
-    needs_workspace = (ROOT / 'extensions/design-system/needs-workspace.html').read_text(encoding='utf-8')
+    for target in ('inno/needs/index.html', 'inno/needs-v2/index.html'):
+        write(target, needs_research_page.page())
     needs_assets = ['needs-workspace.css', 'needs-workspace.js', 'needs-live-demo.css', 'needs-live-demo.js']
-    needs_digest = hashlib.sha256()
-    for name in needs_assets:
-        needs_digest.update((ROOT / 'extensions/design-system' / name).read_bytes())
-    needs_version = needs_digest.hexdigest()[:8]
-    needs_workspace = needs_workspace.replace('../method-workbench/vendor/tokens.css', '/inno/portal/tokens.css')
-    needs_workspace = needs_workspace.replace('../method-workbench/vendor/design-system.css', '/inno/portal/design-system.css')
-    needs_workspace = needs_workspace.replace('href="gooddesign.css"', 'href="/inno/portal/gooddesign.css"')
-    needs_workspace = needs_workspace.replace('href="needs-workspace.css"', f'href="/inno/portal/needs-workspace.css?v={needs_version}"')
-    needs_workspace = needs_workspace.replace('href="needs-live-demo.css"', f'href="/inno/portal/needs-live-demo.css?v={needs_version}"')
-    needs_workspace = needs_workspace.replace('src="needs-workspace.js"', f'src="/inno/portal/needs-workspace.js?v={needs_version}"')
-    needs_workspace = needs_workspace.replace('src="needs-live-demo.js"', f'src="/inno/portal/needs-live-demo.js?v={needs_version}"')
-    write('inno/needs-v2/index.html', needs_workspace)
     for name in needs_assets:
         for directory in (OUT / 'inno/needs-v2', OUT / 'inno/portal'):
             shutil.copy2(ROOT / 'extensions/design-system' / name, directory / name)
@@ -276,6 +269,12 @@ def build():
     write('inno/apps/index.html', info_pages_095.apps())
     write('inno/apps/registry.json', json.dumps(build_application_registry.build_registry(), ensure_ascii=False, indent=2))
     shutil.copy2(ROOT / 'extensions/application-center/application.schema.json', OUT / 'inno/apps/application.schema.json')
+    art_src = ROOT / 'extensions/application-center/art'
+    if art_src.is_dir():
+        shutil.copytree(art_src, OUT / 'inno/apps/art', dirs_exist_ok=True)
+    illu_src = ROOT / 'extensions/application-center/art-illustrations'
+    if illu_src.is_dir():
+        shutil.copytree(illu_src, OUT / 'inno/portal/app-illustrations/20261130', dirs_exist_ok=True)
     for case in info_pages_095.CASES:
         write(Path('inno/cases') / case['id'] / 'index.html', info_pages_095.case(case['id']))
     review_index = (ROOT / 'extensions/design-system/site-index.html').read_text(encoding='utf-8')

@@ -449,3 +449,40 @@ body .gd-footer .gd-footer-note { grid-column: 1/-1; margin: 0; font-size: 11px;
  body > footer.gd-footer { grid-template-columns: 1fr; gap: 20px; }
  body .gd-footer .gd-footer-links { justify-content: flex-start; gap: 4px 20px; }
 }
+
+/* O6 应用中心：每个应用卡片顶部留一块 16:9 插图位。插图未到位时显示主题色占位（靛紫光晕 + 星点），
+   插图文件放在 /inno/apps/art/<应用 id>.webp，由构建脚本自动接上（见 design-refit/README.md §O） */
+html:root body .app-card { grid-template-rows: auto auto auto 1fr auto; }
+html:root body .app-card::before {
+  content: ""; display: block; position: static; inset: auto; width: auto; height: auto; opacity: 1; transform: none;
+  aspect-ratio: 16 / 9; margin: -22px -22px 6px; border-radius: 19px 19px 0 0;
+  background-color: color-mix(in srgb, var(--tone, var(--accent)) 10%, var(--surface-content));
+  background-image: var(--app-art, none),
+    radial-gradient(1.4px 1.4px at 18% 30%, color-mix(in srgb, var(--tone, var(--accent)) 55%, transparent) 50%, transparent 51%),
+    radial-gradient(1.2px 1.2px at 44% 64%, color-mix(in srgb, var(--tone, var(--accent)) 40%, transparent) 50%, transparent 51%),
+    radial-gradient(1.6px 1.6px at 72% 24%, color-mix(in srgb, var(--tone, var(--accent)) 50%, transparent) 50%, transparent 51%),
+    radial-gradient(1.2px 1.2px at 86% 70%, color-mix(in srgb, var(--tone, var(--accent)) 35%, transparent) 50%, transparent 51%),
+    radial-gradient(60% 90% at 78% 10%, color-mix(in srgb, var(--tone, var(--accent)) 24%, transparent), transparent 70%);
+  background-size: cover; background-position: center;
+}
+@media (max-width: 767px) {
+  html:root body .app-card::before { margin: -20px -20px 4px; }
+}
+
+html:root body .app-card[data-app-id="canvas"]{--app-art:url("/apps/art/canvas.webp?v=gd17")}
+html:root body .app-card[data-app-id="education"]{--app-art:url("/apps/art/education.webp?v=gd17")}
+html:root body .app-card[data-app-id="enterprise"]{--app-art:url("/apps/art/enterprise.webp?v=gd17")}
+html:root body .app-card[data-app-id="lab"]{--app-art:url("/apps/art/lab.webp?v=gd17")}
+html:root body .app-card[data-app-id="mcp"]{--app-art:url("/apps/art/mcp.webp?v=gd17")}
+html:root body .app-card[data-app-id="museum"]{--app-art:url("/apps/art/museum.webp?v=gd17")}
+html:root body .app-card[data-app-id="needs"]{--app-art:url("/apps/art/needs.webp?v=gd17")}
+html:root body .app-card[data-app-id="quest"]{--app-art:url("/apps/art/quest.webp?v=gd17")}
+html:root body .app-card[data-app-id="regional"]{--app-art:url("/apps/art/regional.webp?v=gd17")}
+html:root body .app-card[data-app-id="studio"]{--app-art:url("/apps/art/studio.webp?v=gd17")}
+html:root body .app-card[data-app-id="transfer"]{--app-art:url("/apps/art/transfer.webp?v=gd17")}
+html:root body .app-card[data-app-id="xray"]{--app-art:url("/apps/art/xray.webp?v=gd17")}
+
+html:root body .app-card[data-app-id="littled"]{--app-art:url("/inno/portal/app-illustrations/20261130/xiaod-showroom.webp?v=20261130")}
+html:root body .app-card[data-app-id="enterprise-agent"]{--app-art:url("/inno/portal/app-illustrations/20261130/enterprise-demand.webp?v=20261130")}
+html:root body .app-card[data-app-id="interview"]{--app-art:url("/inno/portal/app-illustrations/20261130/xiaod-interview.webp?v=20261130")}
+

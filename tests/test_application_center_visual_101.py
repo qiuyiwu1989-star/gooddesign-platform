@@ -26,6 +26,9 @@ class ApplicationCenterInteractionContractsTests(unittest.TestCase):
         data = json.loads(data_text)
         self.assertEqual(len(data['apps']), 16)
         self.assertEqual(len(data['cases']), 6)
+        self.assertGreater(text.count('<svg'), 15)
+        self.assertTrue((ROOT / 'output/inno-preview/gooddesign-site/inno/apps/art/museum.webp').is_file())
+        self.assertTrue((ROOT / 'output/inno-preview/gooddesign-site/inno/portal/app-illustrations/20261130/xiaod-showroom.webp').is_file())
 
     def test_mobile_detail_focus_and_print_rules_are_defined(self):
         text = (ROOT / 'scripts/app_center_096.py').read_text()

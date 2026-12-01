@@ -1,5 +1,6 @@
 import html
 import json
+from pathlib import Path
 
 E = lambda value: html.escape(str(value), quote=True)
 
@@ -106,7 +107,17 @@ def status_badge(app, element_id=None):
     return f'<span{ident} class="app-status app-status--{E(app["status"])}">{E(app["status_label"])}</span>'
 
 
+ICON_DIR = Path(__file__).resolve().parents[1] / 'extensions' / 'application-center' / 'icons'
+_ICON_CACHE = {}
+
+
 def app_icon(app, detail=False):
+    svg_path = ICON_DIR / (app['id'] + '.svg')
+    if svg_path.is_file():
+        if app['id'] not in _ICON_CACHE:
+            _ICON_CACHE[app['id']] = svg_path.read_text(encoding='utf-8')
+        klass = 'app-icon app-detail-icon' if detail else 'app-icon'
+        return f'<span class="{klass}" aria-hidden="true">{_ICON_CACHE[app["id"]]}</span>'
     glyph = ICONS.get(app['id'], app['title'][0])
     klass = 'app-icon app-detail-icon' if detail else 'app-icon'
     return f'<span class="{klass}" aria-hidden="true">{E(glyph)}</span>'

@@ -452,3 +452,5 @@ ML-030方法库生产同步：/methods/已上线能力地图、方法页标准�
 ML-031 64方法论证卡：/methods/guidance/已上线64方法独立论证、反例/替代、输入、停止回返、证据测试和质量目标；五项定制字段由method_judgment_content维护，build_method_guidance生成JSON/页面，method_guidance.py提供校验读取。远程只读MCP由12升13新增inno_read_method_guidance，本机stdio 15；MCP页为13项。生产methods/mcp均retry2，/mcp/为mcp-guide-retry1，R23/R36/R48不变。137 URL与真实stdio通过，详ML-031验收。判断参考不是自动推荐、专家或工程效果。
 
 16apps真源合一：应用中心16应用（回迁小D展厅/企业需求Agent/小D访谈+新增好设计工具/tools/）。schema case_ids放宽minItems=0（试点可无案例），渲染器空案例隐藏案例条。tests/test_application_registry_111.test_111_page_and_registry_share_one_app_set锁定页面内嵌==注册表（P0防再分裂）；后续增应用必须同源重建registry。发布20261201-16apps收窄三文件；跨盘硬链接教训：/var/www与/data异盘，克隆须在/data同盘。
+
+16apps艺术层回迁：Codex 246 的应用卡片插图层（gooddesign.css O6 规则 --app-art 16:9 插槽 + inno/apps/art/ 12应用webp/svg + inno/portal/app-illustrations/20261130 小D三图 + extensions/application-center/icons/ 16描边SVG）已全量回迁源码库，渲染器内联SVG图标缺失回退字图标。教训：收窄发布前必须内容级diff线上页面，并行会话视觉资产可能只存在服务器；live release 目录绝不可删（误删致全站404约2分钟，回切ML031恢复）。
